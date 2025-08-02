@@ -1,0 +1,239 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap');
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 14px;
+  --background: #F9F5EF;
+  --foreground: #003E6B;
+  --card: #ffffff;
+  --card-foreground: #003E6B;
+  --popover: #ffffff;
+  --popover-foreground: #003E6B;
+  --primary: #003E6B;
+  --primary-foreground: #F9F5EF;
+  --secondary: #D4A017;
+  --secondary-foreground: #003E6B;
+  --muted: #e8e3d3;
+  --muted-foreground: #6B7280;
+  --accent: #D4A017;
+  --accent-foreground: #003E6B;
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+  --border: rgba(0, 62, 107, 0.1);
+  --input: transparent;
+  --input-background: #ffffff;
+  --switch-background: #cbced4;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: #D4A017;
+  --chart-1: #003E6B;
+  --chart-2: #D4A017;
+  --chart-3: #6366F1;
+  --chart-4: #10B981;
+  --chart-5: #F59E0B;
+  --radius: 0.625rem;
+  --sidebar: #003E6B;
+  --sidebar-foreground: #F9F5EF;
+  --sidebar-primary: #D4A017;
+  --sidebar-primary-foreground: #003E6B;
+  --sidebar-accent: rgba(212, 160, 23, 0.1);
+  --sidebar-accent-foreground: #F9F5EF;
+  --sidebar-border: rgba(249, 245, 239, 0.1);
+  --sidebar-ring: #D4A017;
+}
+
+.dark {
+  --background: #001122;
+  --foreground: #F9F5EF;
+  --card: #003E6B;
+  --card-foreground: #F9F5EF;
+  --popover: #003E6B;
+  --popover-foreground: #F9F5EF;
+  --primary: #F9F5EF;
+  --primary-foreground: #003E6B;
+  --secondary: #D4A017;
+  --secondary-foreground: #003E6B;
+  --muted: #1E3A5F;
+  --muted-foreground: #9CA3AF;
+  --accent: #D4A017;
+  --accent-foreground: #003E6B;
+  --destructive: #DC2626;
+  --destructive-foreground: #F9F5EF;
+  --border: rgba(249, 245, 239, 0.1);
+  --input: rgba(249, 245, 239, 0.05);
+  --ring: #D4A017;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --chart-1: #F9F5EF;
+  --chart-2: #D4A017;
+  --chart-3: #6366F1;
+  --chart-4: #10B981;
+  --chart-5: #F59E0B;
+  --sidebar: #001122;
+  --sidebar-foreground: #F9F5EF;
+  --sidebar-primary: #D4A017;
+  --sidebar-primary-foreground: #003E6B;
+  --sidebar-accent: rgba(212, 160, 23, 0.1);
+  --sidebar-accent-foreground: #F9F5EF;
+  --sidebar-border: rgba(249, 245, 239, 0.1);
+  --sidebar-ring: #D4A017;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  
+  /* LabelNest specific colors */
+  --color-nest-blue: #003E6B;
+  --color-nest-gold: #D4A017;
+  --color-nest-cream: #F9F5EF;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Roboto', sans-serif;
+  }
+}
+
+/**
+ * Base typography with LabelNest fonts
+ */
+@layer base {
+  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
+    h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: var(--text-xl);
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: var(--text-lg);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: var(--text-base);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    p {
+      font-family: 'Roboto', sans-serif;
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.6;
+    }
+
+    label {
+      font-family: 'Roboto', sans-serif;
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    button {
+      font-family: 'Roboto', sans-serif;
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    input {
+      font-family: 'Roboto', sans-serif;
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+  }
+}
+
+html {
+  font-size: var(--font-size);
+}
+
+/* Custom utilities for LabelNest */
+@layer utilities {
+  .text-nest-blue {
+    color: var(--color-nest-blue);
+  }
+  
+  .text-nest-gold {
+    color: var(--color-nest-gold);
+  }
+  
+  .bg-nest-blue {
+    background-color: var(--color-nest-blue);
+  }
+  
+  .bg-nest-gold {
+    background-color: var(--color-nest-gold);
+  }
+  
+  .border-nest-gold {
+    border-color: var(--color-nest-gold);
+  }
+  
+  .gradient-nest {
+    background: linear-gradient(135deg, var(--color-nest-blue), var(--color-nest-gold));
+  }
+  
+  .gradient-text-nest {
+    background: linear-gradient(135deg, var(--color-nest-blue), var(--color-nest-gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
